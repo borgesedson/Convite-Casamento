@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Convite de Casamento – Edson &amp; Odette</title>
+    <meta name="description"
+        content="Edson &amp; Odette convidam-no a celebrar o seu casamento a 18 de Outubro de 2026, em São Tomé e Príncipe. Confirme a sua presença!">
+
+    <!-- Open Graph (WhatsApp, Facebook, Telegram, LinkedIn) -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="💍 Convite de Casamento – Edson &amp; Odette">
+    <meta property="og:description"
+        content="Edson &amp; Odette convidam-no a celebrar o seu casamento a 18 de Outubro de 2026, em São Tomé e Príncipe. Confirme a sua presença!">
+    <meta property="og:image" content="assets/images/couple.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="pt_PT">
+    <meta property="og:site_name" content="Casamento Edson &amp; Odette">
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="💍 Convite de Casamento – Edson &amp; Odette">
+    <meta name="twitter:description"
+        content="18 de Outubro de 2026 · São Tomé e Príncipe. Clique para confirmar a sua presença!">
+    <meta name="twitter:image" content="assets/images/couple.jpg">
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Falling Petals Container -->
+    <div class="petal-container" id="petalContainer"></div>
+
+    <!-- Parallax Floral Decorations (Disabled until images are uploaded) -->
+    <!-- 
+    <img src="assets/images/flowers.png" class="parallax-floral p-top-left" data-speed="0.2" alt="">
+    <img src="assets/images/flowers.png" class="parallax-floral p-top-right" data-speed="0.15" alt="">
+    -->
+
+    <!-- Welcome Modal for Audio Autoplay -->
+    <div id="welcome-modal" class="welcome-modal">
+        <div class="welcome-content">
+            <h2 class="script-font" id="music-title">Escolhi te esperar</h2>
+            <p class="song-name" id="welcome-song-label">🎵 A nossa música 🎵</p>
+            <p class="welcome-text" id="welcome-text">Para sentir o clima do nosso casamento, ative o som.</p>
+            <button id="btn-enter" class="btn-primary">Entrar no Convite</button>
+        </div>
+    </div>
+
+    <!-- Language Switcher -->
+    <div class="lang-switcher">
+        <button id="btn-pt" class="active">PT</button>
+        <button id="btn-fr">FR</button>
+    </div>
+
+    <!-- Background Music -->
+    <button id="music-toggle" class="music-toggle" aria-label="Toggle Music">
+        <span id="music-icon">🎵</span>
+    </button>
+    <iframe id="bg-music" style="display:none;" width="0" height="0"
+        src="https://www.youtube.com/embed/yfrMGeimpAs?enablejsapi=1&autoplay=0&loop=1&playlist=yfrMGeimpAs"
+        frameborder="0" allow="autoplay"></iframe>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content reveal">
+            <h2 id="hero-subtitle">O Grande Dia</h2>
+            <h1 class="names script-font">Edson & Odette</h1>
+            <p id="hero-date">18 de Outubro de 2026</p>
+            <p id="hero-location">São Tomé e Príncipe</p>
+            <div class="bible-verse" id="bible-verse">
+                "E, acima de tudo, tenham amor, pois o amor une perfeitamente todas as coisas." <br> Colossenses 3:14
+            </div>
+            <a href="#rsvp" class="btn-primary" id="btn-hero-rsvp">Confirmar Presença</a>
+        </div>
+    </section>
+
+    <!-- Families Section -->
+    <section id="families" class="section section-cream">
+        <div class="container reveal">
+            <h2 id="families-title" class="script-font">As Famílias</h2>
+            <div class="families-grid">
+                <div class="family">
+                    <h3>CUNA</h3>
+                </div>
+                <div class="and-symbol">&</div>
+                <div class="family">
+                    <h3>MOTI</h3>
+                </div>
+            </div>
+            <p id="families-text" class="invite-text">Com a bênção do nosso Deus e dos nossos pais, convidamo-vos a
+                celebrar connosco
+                este início de uma vida a dois.</p>
+        </div>
+    </section>
+
+    <!-- Our Story / Intro -->
+    <section id="intro" class="section">
+        <div class="container reveal">
+            <h2 id="intro-title" class="section-title">O Nosso Amor</h2>
+            <div class="intro-grid">
+                <div class="intro-image">
+                    <div class="image-frame">
+                        <img src="assets/images/couple.jpg" alt="Edson & Odette"
+                            onerror="this.src='https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&q=80&w=1000'">
+                    </div>
+                </div>
+                <div class="intro-text">
+                    <p id="intro-p1">Unidos por um propósito, caminhamos juntos rumo ao paraíso.</p>
+                    <p id="intro-p2">Convidamo-lo a ser testemunha deste momento mágico no coração das ilhas
+                        maravilhosas de São Tomé e Príncipe.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Destination Section -->
+    <section id="destination" class="section destination-bg">
+        <div class="container reveal">
+            <h2 id="dest-title" class="section-title text-white">A Contagem Decrescente</h2>
+            <p id="countdown-msg" class="text-white invite-text">Estamos a contar cada segundo para o nosso grande
+                "Sim"!</p>
+            <div class="countdown-container">
+                <div class="countdown-item">
+                    <span id="days">00</span>
+                    <label id="lbl-days">Dias</label>
+                </div>
+                <div class="countdown-item">
+                    <span id="hours">00</span>
+                    <label id="lbl-hours">Horas</label>
+                </div>
+                <div class="countdown-item">
+                    <span id="minutes">00</span>
+                    <label id="lbl-minutes">Minutos</label>
+                </div>
+                <div class="countdown-item">
+                    <span id="seconds">00</span>
+                    <label id="lbl-seconds">Segundos</label>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Details Grid (Inspired by icons in reference) -->
+    <section id="details" class="section section-cream">
+        <div class="container reveal">
+            <div class="details-grid">
+                <div class="detail-card">
+                    <div class="detail-icon">📍</div>
+                    <h3 id="detail-loc-title">Localização</h3>
+                    <p id="detail-loc-text">São Tomé e Príncipe</p>
+                </div>
+                <div class="detail-card">
+                    <div class="detail-icon">📅</div>
+                    <h3 id="detail-date-title">Data</h3>
+                    <p id="detail-date-text">18 de Outubro de 2026</p>
+                </div>
+                <a href="#gifts" class="detail-card gift-link">
+                    <div class="detail-icon">✉️</div>
+                    <h3 id="detail-gift-title">Presentes</h3>
+                    <p id="detail-gift-text">Sua presença é o nosso maior presente.</p>
+                    <span class="click-hint" id="gift-hint">Clique para contribuir</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gifts Section -->
+    <section id="gifts" class="section section-cream">
+        <div class="container reveal">
+            <h2 id="gift-section-title" class="section-title">Lista de Presentes</h2>
+            <p id="gift-section-subtitle" class="invite-text">Sua presença é o nosso maior presente, mas se desejar nos
+                presentear, aqui estão algumas sugestões.</p>
+
+            <div class="gift-filters">
+                <button class="filter-btn active" data-category="all" id="filter-all">Todos</button>
+                <button class="filter-btn" data-category="home" id="filter-home">Casa</button>
+                <button class="filter-btn" data-category="kitchen" id="filter-kitchen">Cozinha</button>
+                <button class="filter-btn" data-category="honeymoon" id="filter-honeymoon">Lua de Mel</button>
+            </div>
+
+            <div id="gift-grid" class="gift-grid">
+                <!-- Gifts will be rendered here by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Gift Modal -->
+    <div id="gift-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-body">
+                <h2 id="modal-title" class="script-font" style="font-size: 2.5rem; margin-bottom: 5px;">edson & odette
+                </h2>
+                <div id="selected-gift-info" class="selected-gift-info">
+                    <div class="gift-icon-large">
+                        <img id="modal-gift-icon" src="" alt=""
+                            style="width: 180px; height: 180px; object-fit: cover; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); margin-bottom: 15px;">
+                    </div>
+                    <h3 id="modal-gift-name">Nome do Presente</h3>
+                    <p><span id="modal-value-label">Valor sugerido:</span> <strong id="modal-gift-value">R$
+                            0,00</strong></p>
+                </div>
+
+                <div class="pix-container">
+                    <h4 id="modal-pix-title">Contribuição via PIX</h4>
+                    <p id="modal-pix-instructions">Escaneie o QR Code abaixo ou copie a chave para realizar o pagamento
+                        no aplicativo do seu banco.</p>
+
+                    <div class="qr-code-wrapper">
+                        <!-- Placeholder QR Code -->
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=00020126460014br.gov.bcb.pix0124borgesedson431@gmail.com5204000053039865802BR5915Edson%20e%20Odette6009SAO%20PAULO62070503***63046D5E"
+                            alt="QR Code PIX" id="pix-qr-code">
+                    </div>
+
+                    <div class="pix-key-wrapper">
+                        <input type="text" id="pix-key" value="borgesedson431@gmail.com" readonly>
+                        <button id="btn-copy-pix" class="btn-copy">
+                            <span id="copy-text">Copiar Chave PIX</span>
+                        </button>
+                    </div>
+                </div>
+
+                <button class="btn-primary close-btn-modal" id="btn-close-modal">Fechar</button>
+            </div>
+        </div>
+    </div>
+    <section id="rsvp" class="section">
+        <div class="container reveal">
+            <h2 id="rsvp-title" class="section-title">Confirmar Presença</h2>
+            <p id="rsvp-subtitle">Por favor, preencha quanto antes possível  para confirmar a sua
+                participação.</p>
+
+            <form id="rsvp-form" class="rsvp-form" name="rsvp-casamento" method="POST" data-netlify="true"
+                netlify-honeypot="bot-field">
+                <input type="hidden" name="form-name" value="rsvp-casamento">
+                <p class="hidden" style="display:none;">
+                    <label>Não preencha isto: <input name="bot-field"></label>
+                </p>
+                <div class="form-group">
+                    <label for="name" id="lbl-name">Seu Nome</label>
+                    <input type="text" id="name" name="name" required placeholder="Digite o seu nome completo...">
+                </div>
+                <div class="form-group">
+                    <label id="lbl-attendance">Irá participar na cerimónia?</label>
+                    <select id="attendance" name="attendance" required>
+                        <option value="" disabled selected id="opt-select">Selecione uma opção...</option>
+                        <option value="yes" id="opt-yes">Sim, estarei presente!</option>
+                        <option value="no" id="opt-no">Infelizmente não poderei ir.</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-submit" id="btn-submit">Enviar Resposta</button>
+            </form>
+            <div id="form-feedback" class="form-feedback hidden">
+                <div class="thankyou-card">
+                    <div class="thankyou-hearts">
+                        <span>💛</span><span>✨</span><span>💛</span><span>✨</span><span>💛</span>
+                    </div>
+                    <h2 class="thankyou-title script-font" id="thankyou-heading">Obrigado!</h2>
+                    <p class="thankyou-message" id="thankyou-msg">A sua confirmação foi registada com todo o carinho.
+                        Mal podemos esperar para celebrar este momento mágico ao seu lado!</p>
+                    <div class="thankyou-divider">─── ♥ ───</div>
+                    <p class="thankyou-quote" id="thankyou-quote">"Onde o amor está presente, a festa é eterna."</p>
+                    <p class="thankyou-signature">Com amor,<br><strong>Edson & Odette</strong></p>
+                    <div class="thankyou-hearts">
+                        <span>🌸</span><span>💍</span><span>🌸</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+        <p id="footer-families">Famílias Cuna & Moti</p>
+        <p id="footer-made-by">Criado pelo Noivo Edson com muito amor e carinho</p>
+        <p>&copy; 2026 Edson & Odette</p>
+    </footer>
+
+    <!-- Custom Script -->
+    <script type="module" src="script.js?v=2"></script>
+</body>
+
+</html>

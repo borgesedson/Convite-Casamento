@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirmados – Painel</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .admin-note {
+            max-width: 520px;
+        }
+
+        .admin-note code {
+            background: var(--accent-color, #fdf5e6);
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        .admin-note a {
+            color: var(--primary-color, #1a4d2e);
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="admin-note">
+        <h2>As respostas agora vivem no Netlify</h2>
+        <p>
+            Este site migrou de backend próprio para <strong>Netlify Forms</strong>. Não há mais um banco de dados
+            aqui para consultar — as confirmações de presença (casamento e chá de lingerie) ficam no painel do
+            Netlify, em:
+        </p>
+        <p><code>Site Settings → Forms</code> (ou <code>app.netlify.com/sites/SEU-SITE/forms</code>)</p>
+        <p>De lá dá pra ver todas as respostas por formulário (<code>rsvp-casamento</code> e
+            <code>rsvp-cha-lingerie</code>) e exportar tudo em CSV.</p>
+    </div>
+</body>
+
+</html>
