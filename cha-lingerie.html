@@ -197,20 +197,128 @@
         .details {
             display: flex;
             justify-content: center;
-            gap: clamp(1.5rem, 6vw, 4rem);
+            gap: 2rem;
             flex-wrap: wrap;
-            padding: 3rem 1.5rem;
+            padding: 4.5rem 1.5rem;
             text-align: center;
-            background: var(--night-2);
+            background: linear-gradient(180deg, var(--night-2) 0%, var(--night) 100%);
         }
 
-        .details .item strong {
+        .detail-item-card {
+            flex: 1;
+            min-width: 250px;
+            max-width: 320px;
+            border: 1.5px solid rgba(212, 175, 55, 0.4);
+            border-bottom: none;
+            border-radius: 120px 120px 12px 12px;
+            padding: 2.8rem 1.5rem;
+            background: linear-gradient(180deg, rgba(212, 175, 55, 0.04), rgba(58, 29, 77, 0.2));
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .detail-item-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold-light);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4), 0 0 15px rgba(212, 175, 55, 0.1);
+        }
+
+        .detail-item-card strong {
             display: block;
             font-family: 'Cinzel', serif;
-            font-size: 0.75rem;
-            letter-spacing: 0.2em;
-            color: var(--gold);
-            margin-bottom: 0.35rem;
+            font-size: 0.82rem;
+            letter-spacing: 0.25em;
+            color: var(--gold-light);
+            margin-bottom: 0.8rem;
+            text-transform: uppercase;
+        }
+
+        .detail-item-card span {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.25rem;
+            color: var(--sand);
+            line-height: 1.4;
+        }
+
+        /* Welcome Modal */
+        .welcome-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--night);
+            background-image: radial-gradient(ellipse at 50% -10%, #4a2668 0%, var(--night-2) 45%, var(--night) 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 30000;
+            opacity: 1;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+
+        .welcome-modal.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .welcome-content {
+            text-align: center;
+            color: var(--gold-light);
+            width: 90%;
+            max-width: 480px;
+            padding: 3rem 2rem;
+            border: 2px solid var(--gold);
+            border-bottom: none;
+            border-radius: 200px 200px 10px 10px;
+            background: linear-gradient(180deg, rgba(212, 175, 55, 0.08), rgba(212, 175, 55, 0.02));
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5), inset 0 0 40px rgba(212, 175, 55, 0.12);
+        }
+
+        .welcome-content h2 {
+            font-family: 'Aladin', cursive;
+            font-size: 3rem;
+            margin: 0 0 0.5rem;
+            background: linear-gradient(180deg, var(--gold-light), var(--gold));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .welcome-content .song-name {
+            font-family: 'Cinzel', serif;
+            font-size: 0.85rem;
+            letter-spacing: 0.15em;
+            color: var(--sand);
+            margin-bottom: 1.5rem;
+        }
+
+        .welcome-content .welcome-text {
+            font-style: italic;
+            font-size: 1.2rem;
+            color: var(--sand);
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background: linear-gradient(180deg, var(--gold-light), var(--gold));
+            color: var(--night);
+            font-family: 'Cinzel', serif;
+            font-weight: bold;
+            font-size: 0.85rem;
+            letter-spacing: 0.1em;
+            border: none;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: transform 0.2s ease, filter 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.04);
+            filter: brightness(1.08);
         }
 
         /* ---------- Section shell ---------- */
@@ -258,16 +366,46 @@
             border: 1.5px solid rgba(212, 175, 55, 0.55);
             border-bottom: none;
             border-radius: 90px 90px 10px 10px;
-            padding: 2.2rem 1rem 1.3rem;
+            padding: 2.2rem 1.2rem 1.3rem;
             text-align: center;
             background: linear-gradient(180deg, rgba(212, 175, 55, 0.07), rgba(58, 29, 77, 0.35));
             transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+            cursor: pointer;
         }
 
         .gift-card:hover {
             transform: translateY(-6px);
             border-color: var(--gold-light);
             box-shadow: 0 16px 30px rgba(0, 0, 0, 0.35), 0 0 24px rgba(212, 175, 55, 0.18);
+        }
+
+        .gift-card.selected {
+            border-color: var(--gold-light);
+            box-shadow: 0 0 20px rgba(243, 217, 138, 0.45), inset 0 0 15px rgba(243, 217, 138, 0.25);
+            transform: translateY(-6px) scale(1.02);
+        }
+
+        .btn-gift-select {
+            margin-top: 0.8rem;
+            background: rgba(212, 175, 55, 0.15);
+            border: 1px solid var(--gold);
+            color: var(--gold-light);
+            font-family: 'Cinzel', serif;
+            font-size: 0.72rem;
+            letter-spacing: 0.05em;
+            padding: 0.4rem 0.9rem;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .gift-card:hover .btn-gift-select,
+        .gift-card.selected .btn-gift-select {
+            background: linear-gradient(180deg, var(--gold-light), var(--gold));
+            color: var(--night);
+            border-color: transparent;
+            box-shadow: 0 4px 10px rgba(212, 175, 55, 0.2);
         }
 
         .gift-card .icon {
@@ -413,6 +551,191 @@
             }
         }
 
+        /* ---------- Modal: Arabian nights style ---------- */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(23, 15, 46, 0.85);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            z-index: 1000;
+            transition: opacity 0.4s ease, visibility 0.4s ease;
+            backdrop-filter: blur(8px);
+        }
+
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            position: relative;
+            width: min(90vw, 480px);
+            background: radial-gradient(circle at 50% 0%, var(--plum) 0%, var(--night) 100%);
+            border: 2px solid var(--gold);
+            border-radius: 20px;
+            padding: 2.2rem 1.8rem;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 30px rgba(212, 175, 55, 0.15);
+            transform: scale(0.9);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .modal.active .modal-content {
+            transform: scale(1);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 0.6rem;
+            right: 1.1rem;
+            font-size: 2.2rem;
+            color: var(--gold-light);
+            cursor: pointer;
+            transition: transform 0.25s ease;
+            line-height: 1;
+        }
+
+        .close-modal:hover {
+            transform: scale(1.1);
+        }
+
+        .modal-body h3 {
+            font-family: 'Aladin', cursive;
+            font-size: 2.2rem;
+            color: var(--gold-light);
+            margin: 0.5rem 0;
+        }
+
+        .modal-gift-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 0.5rem;
+            color: var(--gold);
+        }
+        
+        .modal-gift-icon svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .modal-value-label {
+            font-family: 'Cinzel', serif;
+            font-size: 0.8rem;
+            letter-spacing: 0.1em;
+            color: var(--sand);
+            opacity: 0.8;
+        }
+
+        .modal-gift-value {
+            font-family: 'Cinzel', serif;
+            font-size: 1.6rem;
+            color: var(--gold-light);
+            display: block;
+            margin-top: 0.2rem;
+        }
+
+        .pix-container {
+            margin: 1.5rem 0 1rem;
+            padding: 1.2rem;
+            background: rgba(23, 15, 46, 0.5);
+            border: 1px dashed rgba(212, 175, 55, 0.3);
+            border-radius: 12px;
+        }
+
+        .pix-container h4 {
+            font-family: 'Cinzel', serif;
+            font-size: 0.85rem;
+            letter-spacing: 0.1em;
+            color: var(--gold);
+            margin: 0 0 0.5rem;
+        }
+
+        .pix-container p {
+            font-size: 0.95rem;
+            color: var(--sand);
+            margin: 0 0 1.2rem;
+            line-height: 1.4;
+            opacity: 0.85;
+        }
+
+        .qr-code-wrapper {
+            background: white;
+            padding: 10px;
+            border-radius: 10px;
+            display: inline-block;
+            margin-bottom: 1.2rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .qr-code-wrapper img {
+            display: block;
+            width: 160px;
+            height: 160px;
+        }
+
+        .pix-key-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .pix-key-wrapper input {
+            background: rgba(23, 15, 46, 0.8);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            color: var(--gold-light);
+            text-align: center;
+            font-family: monospace;
+            font-size: 0.9rem;
+            padding: 0.6rem;
+            border-radius: 6px;
+            width: 100%;
+        }
+
+        .btn-copy {
+            background: linear-gradient(180deg, var(--gold-light), var(--gold));
+            color: var(--night);
+            font-family: 'Cinzel', serif;
+            font-weight: 600;
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+            border: none;
+            padding: 0.65rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: filter 0.2s ease;
+        }
+
+        .btn-copy:hover {
+            filter: brightness(1.1);
+        }
+
+        .btn-confirm-rsvp {
+            margin-top: 1rem;
+            width: 100%;
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold-light);
+            font-family: 'Cinzel', serif;
+            padding: 0.8rem;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            letter-spacing: 0.1em;
+            cursor: pointer;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        .btn-confirm-rsvp:hover {
+            background: var(--gold);
+            color: var(--night);
+        }
+
         @media (max-width: 640px) {
             .portal {
                 padding: 2.4rem 1.3rem 2rem;
@@ -427,6 +750,16 @@
 
 <body>
 
+    <!-- Welcome Modal for Audio Autoplay -->
+    <div id="welcome-modal" class="welcome-modal">
+        <div class="welcome-content">
+            <h2>Chá de Lingerie</h2>
+            <p class="song-name">🕌 Uma Volta ao Oriente em uma Noite 🕌</p>
+            <p class="welcome-text">Para sentir o clima dessa noite mágica, ative o som.</p>
+            <button id="btn-enter" class="btn-primary">Entrar no Convite</button>
+        </div>
+    </div>
+
     <button class="music-toggle" id="music-toggle" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
             <path d="M9 18V5l10-2v13" stroke-linecap="round" stroke-linejoin="round" />
@@ -435,6 +768,17 @@
         </svg>
         <span id="music-label">Tocar música</span>
     </button>
+
+    <!-- Hidden YouTube player for Arabic music -->
+    <div id="yt-player-wrapper" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;top:-9999px;left:-9999px;">
+        <iframe id="yt-player"
+            src="https://www.youtube.com/embed/nI10j2n-j0A?enablejsapi=1&autoplay=0&loop=1&playlist=nI10j2n-j0A&controls=0&rel=0&mute=0"
+            frameborder="0"
+            allow="autoplay; encrypted-media"
+            allowfullscreen
+            title="Arabian Music">
+        </iframe>
+    </div>
 
     <!-- ============ HERO / PORTAL ============ -->
     <section class="hero">
@@ -490,15 +834,15 @@
 
     <!-- ============ DETAILS ============ -->
     <div class="details">
-        <div class="item">
+        <div class="detail-item-card">
             <strong>Quando</strong>
             <span>Data e horário a confirmar</span>
         </div>
-        <div class="item">
+        <div class="detail-item-card">
             <strong>Onde</strong>
-            <span>Local a combinar no grupo</span>
+            <span>UNASP</span>
         </div>
-        <div class="item">
+        <div class="detail-item-card">
             <strong>Trajar</strong>
             <span>Um toque de dourado ou véu, se quiser entrar no clima</span>
         </div>
@@ -510,13 +854,13 @@
             <p class="eyebrow">Lista de Presentes</p>
             <h2>Tesouros para a Noiva</h2>
             <div class="divider"></div>
-            <p>Cada presente sugerido fica entre R$ 50 e R$ 80 — o suficiente para mimar a Odette sem pesar
-                no bolso de ninguém.</p>
+            <p>Selecione uma peça abaixo para presentear. As sugestões de contribuição variam entre R$ 50 e R$ 100.
+                Ao escolher, você verá o QR Code para fazer a transferência via PIX do valor sugerido.</p>
         </div>
 
         <div class="gifts-grid" id="gifts-grid"></div>
 
-        <p class="gifts-note">Qualquer um destes itens, em qualquer cor ou marca, já é um presente perfeito 🐫</p>
+        <p class="gifts-note">Não é necessário comprar a peça física. Sua contribuição via PIX nos ajudará a montar o enxoval perfeito! 🐫</p>
     </section>
 
     <!-- ============ RSVP ============ -->
@@ -560,10 +904,46 @@
         </div>
     </section>
 
+    <!-- ============ GIFT MODAL ============ -->
+    <div id="gift-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" id="close-modal">&times;</span>
+            <div class="modal-body">
+                <div class="modal-gift-icon" id="modal-gift-icon"></div>
+                <h3 id="modal-gift-name">Nome do Presente</h3>
+                <div style="margin: 0.6rem 0;">
+                    <span class="modal-value-label">Valor sugerido:</span>
+                    <strong class="modal-gift-value" id="modal-gift-value">R$ 0,00</strong>
+                </div>
+                
+                <div class="pix-container">
+                    <h4>Contribuição via PIX</h4>
+                    <p>Sua contribuição será usada para a compra da peça ideal! Não é necessário comprar o item físico, nós cuidaremos de tudo.</p>
+                    
+                    <div class="qr-code-wrapper">
+                        <img src="" alt="QR Code PIX" id="pix-qr-code">
+                    </div>
+                    
+                    <div class="pix-key-wrapper">
+                        <input type="text" id="pix-key" value="" readonly>
+                        <button id="btn-copy-pix" class="btn-copy">Copiar Código PIX</button>
+                    </div>
+                </div>
+                
+                <button class="btn-confirm-rsvp" id="btn-confirm-rsvp">Confirmar Presença</button>
+            </div>
+        </div>
+    </div>
+
     <footer>✦ Uma Volta ao Oriente em uma Noite ✦</footer>
 
-    <!-- Generative Arabian-night music (maqam Hijaz), so nothing copyrighted is embedded -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- Background Music -->
+    <iframe id="bg-music" style="display:none;" width="0" height="0"
+        src="https://www.youtube.com/embed/nI10j2n-j0A?enablejsapi=1&autoplay=0&loop=1&playlist=nI10j2n-j0A"
+        frameborder="0" allow="autoplay"></iframe>
+
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
     <script>
         // ---------- Twinkling stars ----------
         const starsEl = document.getElementById('stars');
@@ -591,18 +971,19 @@
         };
 
         const gifts = [
-            { name: 'Calcinhas', icon: 'calcinha' },
-            { name: 'Sutiãs', icon: 'sutia' },
-            { name: 'Camisolas', icon: 'camisola' },
-            { name: 'Robe Curto', icon: 'robe' },
-            { name: 'Cintas-Ligas', icon: 'cintaliga' },
-            { name: 'Meias Finas', icon: 'meiafina' },
-            { name: 'Meias de Algodão', icon: 'meiaalgodao' },
-            { name: 'Necessaire', icon: 'necessaire' },
-            { name: 'Chinelo de Quarto', icon: 'chinelo' },
-            { name: 'Organizador de Gavetas', icon: 'organizador' }
+            { name: 'Calcinhas', icon: 'calcinha', value: 50 },
+            { name: 'Meias de Algodão', icon: 'meiaalgodao', value: 55 },
+            { name: 'Meias Finas', icon: 'meiafina', value: 60 },
+            { name: 'Necessaire', icon: 'necessaire', value: 70 },
+            { name: 'Organizador de Gavetas', icon: 'organizador', value: 75 },
+            { name: 'Cintas-Ligas', icon: 'cintaliga', value: 80 },
+            { name: 'Chinelo de Quarto', icon: 'chinelo', value: 85 },
+            { name: 'Sutiãs', icon: 'sutia', value: 90 },
+            { name: 'Camisolas', icon: 'camisola', value: 95 },
+            { name: 'Robe Curto', icon: 'robe', value: 100 }
         ];
 
+        // ---------- Render Gift Cards ----------
         const grid = document.getElementById('gifts-grid');
         gifts.forEach(g => {
             const card = document.createElement('div');
@@ -610,9 +991,131 @@
             card.innerHTML = `
                 <div class="icon">${icons[g.icon]}</div>
                 <div class="name">${g.name}</div>
-                <span class="price-tag">R$ 50 – R$ 80</span>
+                <span class="price-tag">R$ ${g.value},00</span>
+                <button class="btn-gift-select" type="button">Presentear</button>
             `;
+            
+            card.addEventListener('click', () => {
+                document.querySelectorAll('.gift-card').forEach(c => c.classList.remove('selected'));
+                card.classList.add('selected');
+                openGiftModal(g);
+            });
+            
             grid.appendChild(card);
+        });
+
+        // ---------- Gift Modal & PIX Logic ----------
+        const giftModal = document.getElementById('gift-modal');
+        const closeModalBtn = document.getElementById('close-modal');
+        const btnConfirmRsvp = document.getElementById('btn-confirm-rsvp');
+        const btnCopyPix = document.getElementById('btn-copy-pix');
+        const pixKeyInput = document.getElementById('pix-key');
+        
+        let selectedGiftForRsvp = null;
+        
+        function crc16(data) {
+            let crc = 0xFFFF;
+            for (let i = 0; i < data.length; i++) {
+                crc ^= data.charCodeAt(i) << 8;
+                for (let j = 0; j < 8; j++) {
+                    if ((crc & 0x8000) !== 0) {
+                        crc = (crc << 1) ^ 0x1021;
+                    } else {
+                        crc <<= 1;
+                    }
+                }
+            }
+            return (crc & 0xFFFF).toString(16).toUpperCase().padStart(4, '0');
+        }
+
+        function generatePixPayload(key, amount, name, city) {
+            const formattedAmount = Number(amount).toFixed(2);
+            const valueField = "54" + formattedAmount.length.toString().padStart(2, '0') + formattedAmount;
+            
+            const payloadParts = [
+                "000201",
+                "26" + (22 + key.length).toString().padStart(2, '0'),
+                "0014br.gov.bcb.pix",
+                "01" + key.length.toString().padStart(2, '0') + key,
+                "52040000",
+                "5303986",
+                valueField,
+                "5802BR",
+                "59" + name.length.toString().padStart(2, '0') + name,
+                "60" + city.length.toString().padStart(2, '0') + city,
+                "62070503***",
+                "6304"
+            ];
+            
+            const payloadBase = payloadParts.join("");
+            return payloadBase + crc16(payloadBase);
+        }
+
+        function openGiftModal(gift) {
+            selectedGiftForRsvp = gift;
+            
+            document.getElementById('modal-gift-icon').innerHTML = icons[gift.icon];
+            document.getElementById('modal-gift-name').innerText = gift.name;
+            document.getElementById('modal-gift-value').innerText = `R$ ${gift.value},00`;
+            
+            const pixKey = "24275430808";
+            const pixName = "EDSON BORGES";
+            const pixCity = "SAO PAULO";
+            
+            const fullPayload = generatePixPayload(pixKey, gift.value, pixName, pixCity);
+            
+            // Update QR Code Image
+            const qrCodeImg = document.getElementById('pix-qr-code');
+            qrCodeImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(fullPayload)}`;
+            
+            // Update PIX key input
+            pixKeyInput.value = fullPayload;
+            
+            giftModal.classList.add('active');
+            document.body.style.overflow = 'hidden'; // Prevent scroll
+        }
+
+        function closeGiftModal() {
+            giftModal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+            btnCopyPix.innerText = 'Copiar Código PIX';
+        }
+        
+        closeModalBtn.addEventListener('click', closeGiftModal);
+        
+        // Close modal on outside click
+        window.addEventListener('click', (e) => {
+            if (e.target === giftModal) closeGiftModal();
+        });
+        
+        // Copy PIX Code
+        btnCopyPix.addEventListener('click', () => {
+            pixKeyInput.select();
+            pixKeyInput.setSelectionRange(0, 99999); // For mobile
+            
+            navigator.clipboard.writeText(pixKeyInput.value).then(() => {
+                btnCopyPix.innerText = '✅ Código Copiado!';
+                setTimeout(() => {
+                    btnCopyPix.innerText = 'Copiar Código PIX';
+                }, 2000);
+            });
+        });
+        
+        // Confirm RSVP button inside modal
+        btnConfirmRsvp.addEventListener('click', () => {
+            closeGiftModal();
+            
+            // Fill RSVP form
+            const rsvpGiftInput = document.getElementById('cha-gift');
+            if (rsvpGiftInput && selectedGiftForRsvp) {
+                rsvpGiftInput.value = `${selectedGiftForRsvp.name} (R$ ${selectedGiftForRsvp.value},00)`;
+            }
+            
+            // Scroll to RSVP form
+            const rsvpSection = document.querySelector('.rsvp-section');
+            if (rsvpSection) {
+                rsvpSection.scrollIntoView({ behavior: 'smooth' });
+            }
         });
 
         // ---------- RSVP submit (Netlify Forms via AJAX) ----------
@@ -652,6 +1155,29 @@
 
                 chaForm.classList.add('hidden');
                 chaFeedback.classList.remove('hidden');
+
+                // Trigger confetti!
+                if (typeof confetti === 'function') {
+                    const duration = 3 * 1000;
+                    const animationEnd = Date.now() + duration;
+                    const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 1100 };
+
+                    function randomInRange(min, max) {
+                        return Math.random() * (max - min) + min;
+                    }
+
+                    const interval = setInterval(function () {
+                        const timeLeft = animationEnd - Date.now();
+
+                        if (timeLeft <= 0) {
+                            return clearInterval(interval);
+                        }
+
+                        const particleCount = 50 * (timeLeft / duration);
+                        confetti({ ...defaults, particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } });
+                        confetti({ ...defaults, particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } });
+                    }, 250);
+                }
             } catch (error) {
                 console.error('Erro ao enviar RSVP do chá:', error);
                 alert('Ocorreu um erro inesperado. Tente novamente.');
@@ -660,41 +1186,46 @@
             }
         });
 
-        // ---------- Generative Arabian-night music (maqam Hijaz) ----------
-        // No copyrighted track is embedded — this composes a simple oud-style
-        // loop in real time. Swap for a licensed .mp3 in assets/audio if preferred.
+        // ---------- Arabian Music via YouTube iFrame API ----------
         let musicOn = false;
-        let loop, drone, pluck;
+        const ytPlayer = document.getElementById('yt-player');
 
-        async function toggleMusic() {
+        function sendYTCommand(cmd) {
+            const msg = JSON.stringify({ event: 'command', func: cmd, args: [] });
+            ytPlayer.contentWindow.postMessage(msg, '*');
+        }
+
+        function toggleMusic() {
             const label = document.getElementById('music-label');
             if (!musicOn) {
-                await Tone.start();
-                const verb = new Tone.Freeverb({ roomSize: 0.8, wet: 0.35 }).toDestination();
-                pluck = new Tone.PluckSynth({ attackNoise: 0.5, dampening: 3000, resonance: 0.9, volume: -8 }).connect(verb);
-                drone = new Tone.Synth({ oscillator: { type: 'sine' }, volume: -20 }).connect(verb);
-                drone.triggerAttack('D2');
-
-                const hijaz = ['D4', 'Eb4', 'F#4', 'G4', 'A4', 'Bb4', 'C5', 'D5'];
-                loop = new Tone.Loop((time) => {
-                    const note = hijaz[Math.floor(Math.random() * hijaz.length)];
-                    pluck.triggerAttackRelease(note, '8n', time);
-                }, '4n').start(0);
-
-                Tone.Transport.bpm.value = 78;
-                Tone.Transport.start();
+                sendYTCommand('playVideo');
                 musicOn = true;
-                label.textContent = 'Pausar música';
+                label.textContent = '⏸ Pausar música';
+                document.getElementById('music-toggle').style.background = 'rgba(212,175,55,0.35)';
             } else {
-                Tone.Transport.stop();
-                if (loop) loop.dispose();
-                if (drone) drone.triggerRelease();
+                sendYTCommand('pauseVideo');
                 musicOn = false;
-                label.textContent = 'Tocar música';
+                label.textContent = '▶ Tocar música';
+                document.getElementById('music-toggle').style.background = '';
             }
         }
 
         document.getElementById('music-toggle').addEventListener('click', toggleMusic);
+
+        // ---------- Welcome Modal & Autoplay ----------
+        const welcomeModal = document.getElementById('welcome-modal');
+        const btnEnter = document.getElementById('btn-enter');
+
+        btnEnter.addEventListener('click', () => {
+            welcomeModal.classList.add('hidden');
+            // Small delay so the iframe is ready
+            setTimeout(() => {
+                sendYTCommand('playVideo');
+                musicOn = true;
+                document.getElementById('music-label').textContent = '⏸ Pausar música';
+                document.getElementById('music-toggle').style.background = 'rgba(212,175,55,0.35)';
+            }, 800);
+        });
     </script>
 </body>
 
