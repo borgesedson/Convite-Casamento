@@ -473,7 +473,7 @@ function openGiftModal(giftId) {
     document.getElementById('modal-gift-value').innerText = t.heartValue;
 
     // Generate PIX Payload (Static)
-    const pixKey = "borgesedson431@gmail.com";
+    const pixKey = "24275430808";
     const pixName = "EDSON BORGES";
     const pixCity = "SAO PAULO";
 
