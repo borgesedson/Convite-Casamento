@@ -5,7 +5,7 @@ const translations = {
         welcomeText: "Para sentir o clima do nosso casamento, ative o som.",
         btnEnter: "Entrar no Convite",
         heroSubtitle: "O Grande Dia",
-        heroDate: "18 de Outubro de 2026",
+        heroDate: "",
         heroLocation: "São Tomé e Príncipe",
         footerFamilies: "Famílias Cuna & Moti",
         footerMadeBy: "Criado pelo Noivo Edson com muito amor e carinho",
@@ -24,8 +24,7 @@ const translations = {
         lblSeconds: "Segundos",
         detailLocTitle: "Localização",
         detailLocText: "São Tomé e Príncipe",
-        detailDateTitle: "Data",
-        detailDateText: "18 de Outubro de 2026",
+        detailDateText: "",
         detailGiftTitle: "Presentes",
         detailGiftText: "Sua presença é o nosso maior presente.",
         rsvpTitle: "Confirmar Presença",
@@ -76,7 +75,7 @@ const translations = {
         welcomeText: "Pour ressentir l'ambiance de notre mariage, activez le son.",
         btnEnter: "Entrer dans l'Invitation",
         heroSubtitle: "Le Grand Jour",
-        heroDate: "18 Octobre 2026",
+        heroDate: "",
         heroLocation: "São Tomé-et-Príncipe",
         footerFamilies: "Familles Cuna & Moti",
         footerMadeBy: "Créé par le Marié Edson avec beaucoup d'amour et de tendresse",
@@ -96,7 +95,7 @@ const translations = {
         detailLocTitle: "Localisation",
         detailLocText: "São Tomé-et-Príncipe",
         detailDateTitle: "Date",
-        detailDateText: "18 Octobre 2026",
+        detailDateText: "",
         detailGiftTitle: "Cadeaux",
         detailGiftText: "Votre présence est notre plus beau cadeau.",
         rsvpTitle: "Confirmer Présence",
@@ -606,14 +605,14 @@ function initGrandEntrance() {
             setTimeout(() => {
                 welcomeModal.style.display = 'none';
                 document.body.style.overflow = 'auto';
-                
+
                 // Re-trigger rendering and reveal logic after entrance
                 renderGifts('all');
                 applyReveal();
-                
+
                 // Extra check: ensure visible if they are already in viewport
                 setTimeout(applyReveal, 500);
-            }, 1300); 
+            }, 1300);
         });
     }
 }
@@ -653,16 +652,16 @@ function initRingRain() {
         const color = ringColors[Math.floor(Math.random() * ringColors.length)];
         ring.style.setProperty('--ring-color', color);
 
-        const size   = Math.random() * 20 + 25;   // 25–45 px
-        const left   = Math.random() * 100;
-        const dur    = Math.random() * 10 + 12;    // 12–22 s
-        const delay  = Math.random() * 18;
+        const size = Math.random() * 20 + 25;   // 25–45 px
+        const left = Math.random() * 100;
+        const dur = Math.random() * 10 + 12;    // 12–22 s
+        const delay = Math.random() * 18;
 
-        ring.style.width           = `${size}px`;
-        ring.style.height          = `${size}px`;
-        ring.style.left            = `${left}%`;
-        ring.style.animationDuration  = `${dur}s`;
-        ring.style.animationDelay     = `-${delay}s`;
+        ring.style.width = `${size}px`;
+        ring.style.height = `${size}px`;
+        ring.style.left = `${left}%`;
+        ring.style.animationDuration = `${dur}s`;
+        ring.style.animationDelay = `-${delay}s`;
 
         ring.appendChild(inner);
         container.appendChild(ring);
@@ -752,13 +751,13 @@ function initSparkleTrail() {
         sparkle.className = 'sparkle';
         sparkle.style.left = e.pageX + 'px';
         sparkle.style.top = e.pageY + 'px';
-        
+
         const size = Math.random() * 8 + 4;
         sparkle.style.width = size + 'px';
         sparkle.style.height = size + 'px';
-        
+
         document.body.appendChild(sparkle);
-        
+
         setTimeout(() => {
             sparkle.remove();
         }, 1000);
@@ -769,21 +768,21 @@ function initSparkleTrail() {
 function initAmbientParticles() {
     const container = document.getElementById('ambient-particles');
     if (!container) return;
-    
+
     const particleCount = 15;
     for (let i = 0; i < particleCount; i++) {
         const p = document.createElement('div');
         p.className = 'ambient-dust';
-        
+
         const size = Math.random() * 4 + 2;
         p.style.width = size + 'px';
         p.style.height = size + 'px';
         p.style.left = Math.random() * 100 + '%';
         p.style.top = Math.random() * 100 + '%';
-        
+
         p.style.animationDelay = Math.random() * 5 + 's';
         p.style.animationDuration = (Math.random() * 10 + 10) + 's';
-        
+
         container.appendChild(p);
     }
 }
