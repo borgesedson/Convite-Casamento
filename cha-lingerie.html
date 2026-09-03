@@ -857,11 +857,7 @@
         </div>
 
         <div class="rsvp-card">
-            <form id="cha-form" name="rsvp-cha-lingerie" method="POST" data-netlify="true" netlify-honeypot="bot-field">
-                <input type="hidden" name="form-name" value="rsvp-cha-lingerie">
-                <p style="display:none;">
-                    <label>Não preencha isto: <input name="bot-field"></label>
-                </p>
+            <form id="cha-form">
                 <div class="form-group">
                     <label for="cha-name">Seu Nome</label>
                     <input type="text" id="cha-name" name="name" required placeholder="Digite o seu nome...">
@@ -878,7 +874,7 @@
                     <label for="cha-gift">Presente escolhido (opcional)</label>
                     <input type="text" id="cha-gift" name="gift_suggestion" placeholder="Ex: Robe Curto">
                 </div>
-                <button type="submit" class="btn-submit" id="cha-btn-submit">Confirmar Presença</button>
+                <button type="submit" class="btn-submit" id="cha-btn-submit">Confirmar Presença via WhatsApp</button>
             </form>
 
             <div id="cha-feedback" class="feedback-card hidden">
@@ -1125,72 +1121,53 @@
             }
         });
 
-        // ---------- RSVP submit (Netlify Forms via AJAX) ----------
-        function encodeFormData(data) {
-            return Object.keys(data)
-                .map(key => encodeURIComponent(key) + '=' + encodeURIComponent(data[key]))
-                .join('&');
-        }
-
+        // ---------- RSVP submit via WhatsApp ----------
         const chaForm = document.getElementById('cha-form');
         const chaFeedback = document.getElementById('cha-feedback');
 
-        chaForm.addEventListener('submit', async (e) => {
+        chaForm.addEventListener('submit', (e) => {
             e.preventDefault();
-            const btn = document.getElementById('cha-btn-submit');
-            const originalText = btn.innerText;
-            btn.innerText = '...';
-            btn.disabled = true;
 
-            const name = document.getElementById('cha-name').value;
-            const attendance = document.getElementById('cha-attendance').value;
-            const gift = document.getElementById('cha-gift').value;
+            const name = document.getElementById('cha-name').value.trim();
+            const attendanceSelect = document.getElementById('cha-attendance');
+            const attendanceText = attendanceSelect.options[attendanceSelect.selectedIndex].text;
+            const gift = document.getElementById('cha-gift').value.trim();
 
-            try {
-                const response = await fetch('/', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                    body: encodeFormData({
-                        'form-name': 'rsvp-cha-lingerie',
-                        name,
-                        attendance,
-                        gift_suggestion: gift
-                    })
-                });
-
-                if (!response.ok) throw new Error('Netlify respondeu com status ' + response.status);
-
-                chaForm.classList.add('hidden');
-                chaFeedback.classList.remove('hidden');
-
-                // Trigger confetti!
-                if (typeof confetti === 'function') {
-                    const duration = 3 * 1000;
-                    const animationEnd = Date.now() + duration;
-                    const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 1100 };
-
-                    function randomInRange(min, max) {
-                        return Math.random() * (max - min) + min;
-                    }
-
-                    const interval = setInterval(function () {
-                        const timeLeft = animationEnd - Date.now();
-
-                        if (timeLeft <= 0) {
-                            return clearInterval(interval);
-                        }
-
-                        const particleCount = 50 * (timeLeft / duration);
-                        confetti({ ...defaults, particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } });
-                        confetti({ ...defaults, particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } });
-                    }, 250);
-                }
-            } catch (error) {
-                console.error('Erro ao enviar RSVP do chá:', error);
-                alert('Ocorreu um erro inesperado. Tente novamente.');
-                btn.innerText = originalText;
-                btn.disabled = false;
+            let msg = `✨ *Chá de Lingerie da Odette* ✨\n\n`;
+            msg += `👤 *Nome:* ${name}\n`;
+            msg += `📋 *Presença:* ${attendanceText}\n`;
+            if (gift) {
+                msg += `🎁 *Presente escolhido:* ${gift}\n`;
             }
+            msg += `\n_Enviado pelo convite online_ 🐫`;
+
+            const phone = '5511953410007';
+            const url = `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
+
+            // Show feedback and confetti
+            chaForm.classList.add('hidden');
+            chaFeedback.classList.remove('hidden');
+
+            if (typeof confetti === 'function') {
+                const duration = 3 * 1000;
+                const animationEnd = Date.now() + duration;
+                const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 1100 };
+
+                function randomInRange(min, max) {
+                    return Math.random() * (max - min) + min;
+                }
+
+                const interval = setInterval(function () {
+                    const timeLeft = animationEnd - Date.now();
+                    if (timeLeft <= 0) return clearInterval(interval);
+                    const particleCount = 50 * (timeLeft / duration);
+                    confetti({ ...defaults, particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } });
+                    confetti({ ...defaults, particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } });
+                }, 250);
+            }
+
+            // Open WhatsApp
+            window.open(url, '_blank');
         });
 
 
