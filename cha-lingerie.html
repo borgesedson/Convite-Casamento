@@ -749,16 +749,6 @@
 
 <body>
 
-    <!-- Welcome Modal for Audio Autoplay -->
-    <div id="welcome-modal" class="welcome-modal">
-        <div class="welcome-content">
-            <h2>Chá de Lingerie</h2>
-            <p class="song-name">🕌 Uma Volta ao Oriente em uma Noite 🕌</p>
-            <p class="welcome-text">Para sentir o clima dessa noite mágica, ative o som.</p>
-            <button id="btn-enter" class="btn-primary">Entrar no Convite</button>
-        </div>
-    </div>
-
     <button class="music-toggle" id="music-toggle" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
             <path d="M9 18V5l10-2v13" stroke-linecap="round" stroke-linejoin="round" />
@@ -768,11 +758,10 @@
         <span id="music-label">Tocar música</span>
     </button>
 
-    <!-- Hidden YouTube player for Arabic music -->
-    <div id="yt-player-wrapper"
-        style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;top:-9999px;left:-9999px;">
+    <!-- Hidden YouTube player for Arabian music -->
+    <div id="yt-player-wrapper" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;top:-9999px;left:-9999px;">
         <iframe id="yt-player"
-            src="https://www.youtube.com/embed/nI10j2n-j0A?enablejsapi=1&autoplay=0&loop=1&playlist=nI10j2n-j0A&controls=0&rel=0&mute=0"
+            src="https://www.youtube.com/embed/dPRxIFYhFIA?enablejsapi=1&autoplay=0&listType=playlist&list=PLpiGSpaMZ62KmJBDoazWC-N-SCySIpuwE&controls=0&rel=0"
             frameborder="0" allow="autoplay; encrypted-media" allowfullscreen title="Arabian Music">
         </iframe>
     </div>
@@ -831,11 +820,11 @@
     <div class="details">
         <div class="detail-item-card">
             <strong>Quando</strong>
-            <span>Data e horário a confirmar</span>
+            <span>13 de setembro, às 19hras</span>
         </div>
         <div class="detail-item-card">
             <strong>Onde</strong>
-            <span>UNASP</span>
+            <span>UNASP - Prédio Central, Sala 11</span>
         </div>
         <div class="detail-item-card">
             <strong>Trajar</strong>
@@ -933,14 +922,36 @@
 
     <footer>✦ Uma Volta ao Oriente em uma Noite ✦</footer>
 
-    <!-- Background Music -->
-    <iframe id="bg-music" style="display:none;" width="0" height="0"
-        src="https://www.youtube.com/embed/nI10j2n-j0A?enablejsapi=1&autoplay=0&loop=1&playlist=nI10j2n-j0A"
-        frameborder="0" allow="autoplay"></iframe>
+
 
     <!-- Canvas Confetti -->
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
     <script>
+        // ---------- Background Music via YouTube iFrame API ----------
+        let musicOn = false;
+        
+        function toggleMusic() {
+            const ytPlayer = document.getElementById('yt-player');
+            const label = document.getElementById('music-label');
+            const btn = document.getElementById('music-toggle');
+            
+            if (!musicOn) {
+                const msg = JSON.stringify({ event: 'command', func: 'playVideo', args: [] });
+                if(ytPlayer && ytPlayer.contentWindow) ytPlayer.contentWindow.postMessage(msg, '*');
+                musicOn = true;
+                label.textContent = '⏸ Pausar música';
+                btn.style.background = 'rgba(212,175,55,0.35)';
+            } else {
+                const msg = JSON.stringify({ event: 'command', func: 'pauseVideo', args: [] });
+                if(ytPlayer && ytPlayer.contentWindow) ytPlayer.contentWindow.postMessage(msg, '*');
+                musicOn = false;
+                label.textContent = '▶ Tocar música';
+                btn.style.background = '';
+            }
+        }
+        
+        document.getElementById('music-toggle').addEventListener('click', toggleMusic);
+
         // ---------- Twinkling stars ----------
         const starsEl = document.getElementById('stars');
         for (let i = 0; i < 45; i++) {
@@ -1182,46 +1193,7 @@
             }
         });
 
-        // ---------- Arabian Music via YouTube iFrame API ----------
-        let musicOn = false;
-        const ytPlayer = document.getElementById('yt-player');
 
-        function sendYTCommand(cmd) {
-            const msg = JSON.stringify({ event: 'command', func: cmd, args: [] });
-            ytPlayer.contentWindow.postMessage(msg, '*');
-        }
-
-        function toggleMusic() {
-            const label = document.getElementById('music-label');
-            if (!musicOn) {
-                sendYTCommand('playVideo');
-                musicOn = true;
-                label.textContent = '⏸ Pausar música';
-                document.getElementById('music-toggle').style.background = 'rgba(212,175,55,0.35)';
-            } else {
-                sendYTCommand('pauseVideo');
-                musicOn = false;
-                label.textContent = '▶ Tocar música';
-                document.getElementById('music-toggle').style.background = '';
-            }
-        }
-
-        document.getElementById('music-toggle').addEventListener('click', toggleMusic);
-
-        // ---------- Welcome Modal & Autoplay ----------
-        const welcomeModal = document.getElementById('welcome-modal');
-        const btnEnter = document.getElementById('btn-enter');
-
-        btnEnter.addEventListener('click', () => {
-            welcomeModal.classList.add('hidden');
-            // Small delay so the iframe is ready
-            setTimeout(() => {
-                sendYTCommand('playVideo');
-                musicOn = true;
-                document.getElementById('music-label').textContent = '⏸ Pausar música';
-                document.getElementById('music-toggle').style.background = 'rgba(212,175,55,0.35)';
-            }, 800);
-        });
     </script>
 </body>
 
